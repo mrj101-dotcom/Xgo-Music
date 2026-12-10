@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garland Music — Music Player Starter (Demo)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #121212; color: #fff; }
+  header { padding: 18px 20px 16px; background: linear-gradient(90deg, #00843D 0%, #00662e 70%, #004d22 100%); color: #fff; border-bottom: 4px solid #FFCD00; }
+  header h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; }
+  header h1 .gold { color: #FFCD00; }
+  header p { margin: 4px 0 0; font-size: 13px; color: #e8f5e9; }
+  .aussie-tag { display: inline-block; background: #FFCD00; color: #111; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; margin-left: 8px; vertical-align: middle; }
+  .demo-badge { display: inline-block; background: #111; color: #FFCD00; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; margin-left: 8px; }
+  .aussie-strip { background: #FFCD00; color: #111; text-align: center; font-size: 12px; font-weight: bold; letter-spacing: 1px; padding: 6px 10px; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+  button { background: #00843D; color: #fff; border: none; border-radius: 20px; padding: 10px 16px; font-weight: bold; cursor: pointer; }
+  button.secondary { background: #282828; color: #fff; border: 1px solid #444; }
+  button:hover { opacity: 0.9; background: #00a34d; }
+  button.secondary:hover { background: #333; }
+  input[type="text"] { flex: 1; min-width: 160px; padding: 10px; border-radius: 20px; border: 1px solid #444; background: #282828; color: #fff; }
+  input[type="range"] { accent-color: #FFCD00; }
+  .now-playing { background: #181818; border: 1px solid #282828; border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .now-playing h2 { margin: 0 0 4px; font-size: 20px; }
+  .now-playing p { margin: 2px 0; color: #b3b3b3; }
+  .progress { height: 6px; background: #444; border-radius: 3px; margin: 12px 0 4px; overflow: hidden; }
+  .progress > div { height: 100%; background: #FFCD00; width: 0%; }
+  .tabs { display: flex; gap: 8px; margin: 16px 0 8px; flex-wrap: wrap; }
+  .tabs button.active { background: #FFCD00; color: #111; }
+  ul.tracks { list-style: none; padding: 0; margin: 0; }
+  ul.tracks li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #282828; cursor: pointer; }
+  ul.tracks li:hover { background: #282828; }
+  ul.tracks li.playing { background: #0a3d22; border-left: 4px solid #FFCD00; }
+  .like { background: none; border: none; color: #888; font-size: 18px; padding: 4px 8px; cursor: pointer; }
+  .like.liked { color: #FFCD00; }
+  .note { color: #b3b3b3; font-size: 12px; margin-top: 16px; line-height: 1.5; }
+  label { font-size: 13px; color: #b3b3b3; }
+  button.toggled { background: #FFCD00; color: #111; }
+  .recs { background: #181818; border: 1px solid #00843D; border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+  .recs h3 { margin: 0 0 6px; font-size: 16px; }
+  .recs p { margin: 4px 0; color: #bbb; font-size: 13px; }
+  .recs ul { margin: 8px 0 0; padding-left: 18px; }
+  .recs li { margin: 4px 0; cursor: pointer; color: #fff; }
+  .recs li:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Garland Music <span class="gold">— Aussie Made</span><span class="aussie-tag">AUSSIE</span><span class="demo-badge">DEMO — no real music</span></h1>
+  <p>Music Player Starter — Southern Cross sounds, made in Coolum, Queensland. No account, no subscription, yours to keep.</p>
+</header>
+<div class="aussie-strip">GREEN &amp; GOLD &nbsp;•&nbsp; SOUTHERN CROSS &nbsp;•&nbsp; MADE IN AUSTRALIA</div>
+<main>
+  <div class="now-playing">
+    <h2 id="trackTitle">— pick a track —</h2>
+    <p id="trackArtist"></p>
+    <p id="trackPlaylist"></p>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p><span id="timeNow">0:00</span> / <span id="timeTotal">0:00</span> &nbsp;•&nbsp; <span id="toneNote">Demo tone — Web Audio, no audio file</span></p>
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn" type="button">⏮ Prev</button>
+    <button id="playBtn" type="button">▶ Play</button>
+    <button id="nextBtn" type="button">Next ⏭</button>
+    <button id="likeBtn" class="secondary" type="button">♡ Like</button>
+    <button id="shuffleBtn" class="secondary" type="button" aria-pressed="false">🔀 Shuffle: off</button>
+    <button id="repeatBtn" class="secondary" type="button" aria-pressed="false">🔁 Repeat: off</button>
+    <label>Volume <input id="volume" type="range" min="0" max="100" value="70"></label>
+  </div>
+
+  <div class="controls">
+    <input id="search" type="text" placeholder="Search all 50 tracks…" aria-label="Search tracks">
+    <button id="searchBtn" class="secondary" type="button">Search</button>
+    <button id="clearSearchBtn" class="secondary" type="button">Clear</button>
+  </div>
+
+  <div class="tabs" id="playlistTabs"></div>
+  <ul class="tracks" id="trackList"></ul>
+
+  <div class="recs" id="recs">
+    <h3>Recommended for you</h3>
+    <p id="recsIntro">Like a track (♥) and recommendations will appear here, based on its genre.</p>
+    <ul id="recsList"></ul>
+  </div>
+
+  <p class="note">
+    Demo only: all 50 tracks are made-up names played as generated Web Audio tones — no copyrighted
+    music, no audio files, no streaming catalogue, no account. Shuffle and Repeat are in the controls;
+    recommendations below are based on the genre of tracks you like. To use your own music, replace the
+    demo tracks in PLAYLISTS.md / the PLAYLISTS list in this file with your own licensed audio files
+    and a real &lt;audio&gt; element. See README.md.
+  </p>
+</main>
+<script>
+"use strict";
+// Garland Music — demo player. All tracks are made-up names.
+// Sound is generated with the Web Audio API (a simple tone per track).
+// No audio files, no copyrighted music, no streaming, no network.
+const PLAYLISTS = {
+  "Morning Drive": [
+    { title: "Sunrise Over Coolum", artist: "The Daybreakers", seconds: 12, freq: 440 },
+    { title: "Coastal Road", artist: "Mia Lane", seconds: 14, freq: 523 },
+    { title: "First Coffee", artist: "The Daybreakers", seconds: 11, freq: 392 },
+    { title: "Highway Light", artist: "Mia Lane", seconds: 13, freq: 494 },
+    { title: "Petrol Station Roses", artist: "The Daybreakers", seconds: 12, freq: 415 }
+  ],
+  "Late Night House": [
+    { title: "Neon Tide", artist: "DJ Marlow", seconds: 15, freq: 330 },
+    { title: "After Midnight", artist: "DJ Marlow", seconds: 13, freq: 370 },
+    { title: "City Lights Low", artist: "Sable & Co", seconds: 16, freq: 415 },
+    { title: "Warehouse Glow", artist: "DJ Marlow", seconds: 14, freq: 349 },
+    { title: "Last Train Home", artist: "Sable & Co", seconds: 15, freq: 392 }
+  ],
+  "Chill Sunday": [
+    { title: "Slow Sunday", artist: "Willow Hart", seconds: 12, freq: 349 },
+    { title: "Rain on the Roof", artist: "Willow Hart", seconds: 14, freq: 311 },
+    { title: "Paper Planes", artist: "The Daybreakers", seconds: 13, freq: 466 },
+    { title: "Tea and Blankets", artist: "Willow Hart", seconds: 12, freq: 330 },
+    { title: "Sunday Afternoon Light", artist: "Fern Hollow", seconds: 13, freq: 392 }
+  ],
+  "Golden Hour Pop": [
+    { title: "Golden Hour", artist: "Poppy Fields", seconds: 13, freq: 523 },
+    { title: "Chasing Summer", artist: "Poppy Fields", seconds: 12, freq: 587 },
+    { title: "Bright Side Up", artist: "The Honeybees", seconds: 14, freq: 494 },
+    { title: "Candy Sky", artist: "The Honeybees", seconds: 11, freq: 554 },
+    { title: "Dancing in the Driveway", artist: "Poppy Fields", seconds: 13, freq: 466 }
+  ],
+  "Outback Rock": [
+    { title: "Red Dirt Road", artist: "Dusty Boots", seconds: 14, freq: 220 },
+    { title: "Thunder in the West", artist: "Dusty Boots", seconds: 15, freq: 247 },
+    { title: "Ute with No Brakes", artist: "The Road Trains", seconds: 12, freq: 262 },
+    { title: "Campfire Smoke", artist: "The Road Trains", seconds: 13, freq: 233 },
+    { title: "Southern Cross Rising", artist: "Dusty Boots", seconds: 16, freq: 277 }
+  ],
+  "Rainy Day Acoustic": [
+    { title: "Umbrella Song", artist: "Fern Hollow", seconds: 12, freq: 330 },
+    { title: "Puddles and Porches", artist: "Fern Hollow", seconds: 13, freq: 294 },
+    { title: "Grey Sky Morning", artist: "Willow Hart", seconds: 14, freq: 311 },
+    { title: "Window Seat", artist: "Mia Lane", seconds: 11, freq: 349 },
+    { title: "Storm Passing Through", artist: "Fern Hollow", seconds: 12, freq: 277 }
+  ],
+  "Workout Energy": [
+    { title: "Sprint Finish", artist: "Pulse Drive", seconds: 12, freq: 587 },
+    { title: "Lift Heavy, Smile Big", artist: "Pulse Drive", seconds: 13, freq: 622 },
+    { title: "One More Rep", artist: "Kickstart Kids", seconds: 11, freq: 554 },
+    { title: "Heart Rate Rising", artist: "Pulse Drive", seconds: 14, freq: 659 },
+    { title: "Finish Line Feels", artist: "Kickstart Kids", seconds: 12, freq: 587 }
+  ],
+  "Focus & Study": [
+    { title: "Quiet Library", artist: "Study Hall", seconds: 15, freq: 415 },
+    { title: "Pencil and Paper", artist: "Study Hall", seconds: 13, freq: 392 },
+    { title: "Deep Work Drift", artist: "Northern Lights Lab", seconds: 16, freq: 440 },
+    { title: "Coffee and Chapters", artist: "Study Hall", seconds: 12, freq: 466 },
+    { title: "Brain Fog Clearing", artist: "Northern Lights Lab", seconds: 14, freq: 494 }
+  ],
+  "Sunset Reggae": [
+    { title: "Island Breeze", artist: "Coconut Radio", seconds: 13, freq: 370 },
+    { title: "Mango Season", artist: "Coconut Radio", seconds: 12, freq: 392 },
+    { title: "Barefoot on the Sand", artist: "The Tide Turners", seconds: 14, freq: 349 },
+    { title: "Sunset and Salt Air", artist: "The Tide Turners", seconds: 13, freq: 330 },
+    { title: "Slow Wave Rolling", artist: "Coconut Radio", seconds: 15, freq: 415 }
+  ],
+  "Midnight Jazz": [
+    { title: "Blue Note Umbrella", artist: "The Velvet Keys", seconds: 14, freq: 311 },
+    { title: "Smoke and Sax", artist: "The Velvet Keys", seconds: 15, freq: 294 },
+    { title: "Two A.M. Piano", artist: "Juno Marlowe", seconds: 13, freq: 330 },
+    { title: "Streetlight Serenade", artist: "Juno Marlowe", seconds: 12, freq: 349 },
+    { title: "Last Call Blues", artist: "The Velvet Keys", seconds: 14, freq: 277 }
+  ]
+};
+
+// Genre per playlist — used only for the demo recommendations below.
+const PLAYLIST_GENRES = {
+  "Morning Drive": "driving pop", "Late Night House": "house",
+  "Chill Sunday": "chill acoustic", "Golden Hour Pop": "pop",
+  "Outback Rock": "rock", "Rainy Day Acoustic": "acoustic",
+  "Workout Energy": "workout", "Focus & Study": "focus",
+  "Sunset Reggae": "reggae", "Midnight Jazz": "jazz"
+};
+
+let currentPlaylist = "Morning Drive";
+let currentIndex = -1;
+let isPlaying = false;
+let elapsed = 0;
+let timer = null;
+let audioCtx = null;
+let oscillator = null;
+let gainNode = null;
+const liked = new Set();
+let shuffleOn = false;
+let repeatMode = "off"; // "off" | "all" | "one"
+
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+function allTracks() {
+  return Object.entries(PLAYLISTS).flatMap(([pl, tracks]) =>
+    tracks.map((t, i) => ({ ...t, playlist: pl, index: i })));
+}
+
+function renderTabs() {
+  const tabs = $("playlistTabs");
+  tabs.innerHTML = "";
+  Object.keys(PLAYLISTS).forEach((name) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = name;
+    b.className = name === currentPlaylist ? "active" : "secondary";
+    b.addEventListener("click", () => { currentPlaylist = name; renderTabs(); renderList(); });
+    tabs.appendChild(b);
+  });
+}
+
+function renderList(filter) {
+  const list = $("trackList");
+  list.innerHTML = "";
+  const q = (filter || "").toLowerCase().trim();
+  let tracks = allTracks();
+  if (q) {
+    tracks = tracks.filter((t) => (t.title + " " + t.artist + " " + t.playlist).toLowerCase().includes(q));
+  } else {
+    tracks = tracks.filter((t) => t.playlist === currentPlaylist);
+  }
+  if (tracks.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "No tracks found — try another search.";
+    list.appendChild(li);
+    return;
+  }
+  tracks.forEach((t) => {
+    const li = document.createElement("li");
+    if (t.playlist === currentPlaylist && t.index === currentIndex) li.className = "playing";
+    const key = t.playlist + "|" + t.index;
+    const span = document.createElement("span");
+    span.textContent = t.title + " — " + t.artist + " (" + fmt(t.seconds) + ")";
+    const like = document.createElement("button");
+    like.type = "button";
+    like.className = "like" + (liked.has(key) ? " liked" : "");
+    like.textContent = liked.has(key) ? "♥" : "♡";
+    like.setAttribute("aria-label", "Like " + t.title);
+    like.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (liked.has(key)) liked.delete(key); else liked.add(key);
+      renderList($("search").value);
+      renderRecs();
+      updateLikeButton();
+    });
+    li.appendChild(span);
+    li.appendChild(like);
+    li.addEventListener("click", () => playTrack(t.playlist, t.index));
+    list.appendChild(li);
+  });
+}
+
+
+function trackKey(t) { return t.playlist + "|" + t.index; }
+
+function getRecommendations() {
+  // Demo only: based on the genre of liked tracks. If nothing is liked
+  // yet, recommend other tracks from the current playlist.
+  const likedTracks = allTracks().filter((t) => liked.has(trackKey(t)));
+  const sourceGenres = likedTracks.length
+    ? [...new Set(likedTracks.map((t) => PLAYLIST_GENRES[t.playlist]))]
+    : [PLAYLIST_GENRES[currentPlaylist]];
+  const currentKey = currentIndex >= 0 ? currentPlaylist + "|" + currentIndex : null;
+  return allTracks().filter((t) =>
+    sourceGenres.includes(PLAYLIST_GENRES[t.playlist]) &&
+    !liked.has(trackKey(t)) && trackKey(t) !== currentKey
+  ).slice(0, 3);
+}
+
+function renderRecs() {
+  const intro = $("recsIntro");
+  const list = $("recsList");
+  list.innerHTML = "";
+  const recs = getRecommendations();
+  const likedTracks = allTracks().filter((t) => liked.has(trackKey(t)));
+  if (likedTracks.length === 0) {
+    intro.textContent = "Like a track (♥) and recommendations will appear here, based on its genre. For now, here are more from " + currentPlaylist + ":";
+  } else {
+    const first = likedTracks[0];
+    intro.textContent = "Because you liked \"" + first.title + "\" (" + PLAYLIST_GENRES[first.playlist] + "), try:";
+  }
+  recs.forEach((t) => {
+    const li = document.createElement("li");
+    li.textContent = t.title + " — " + t.artist + " (" + t.playlist + ")";
+    li.addEventListener("click", () => playTrack(t.playlist, t.index));
+    list.appendChild(li);
+  });
+  if (recs.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "No more tracks in that genre to recommend — try liking a track from another playlist.";
+    list.appendChild(li);
+  }
+}
+
+function pickNextIndex() {
+  const tracks = PLAYLISTS[currentPlaylist];
+  if (repeatMode === "one") return currentIndex;
+  if (shuffleOn) {
+    if (tracks.length <= 1) return 0;
+    let n = currentIndex;
+    while (n === currentIndex) n = Math.floor(Math.random() * tracks.length);
+    return n;
+  }
+  return (currentIndex + 1) % tracks.length;
+}
+
+function updateShuffleRepeatButtons() {
+  $("shuffleBtn").textContent = "🔀 Shuffle: " + (shuffleOn ? "on" : "off");
+  $("shuffleBtn").className = shuffleOn ? "toggled" : "secondary";
+  $("shuffleBtn").setAttribute("aria-pressed", String(shuffleOn));
+  $("repeatBtn").textContent = "🔁 Repeat: " + repeatMode;
+  $("repeatBtn").className = repeatMode === "off" ? "secondary" : "toggled";
+  $("repeatBtn").setAttribute("aria-pressed", String(repeatMode !== "off"));
+}
+
+function stopTone() {
+  if (oscillator) { try { oscillator.stop(); } catch (e) {} oscillator = null; }
+  if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; gainNode = null; }
+  if (timer) { clearInterval(timer); timer = null; }
+}
+
+function startTone(freq) {
+  stopTone();
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    oscillator = audioCtx.createOscillator();
+    gainNode = audioCtx.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = freq;
+    gainNode.gain.value = ($("volume").value / 100) * 0.15;
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    oscillator.start();
+  } catch (e) {
+    // Audio not available in this browser — the player still tracks progress.
+    audioCtx = null; oscillator = null; gainNode = null;
+  }
+}
+
+function updateDisplay() {
+  const t = currentIndex >= 0 ? PLAYLISTS[currentPlaylist][currentIndex] : null;
+  if (!t) return;
+  $("trackTitle").textContent = t.title;
+  $("trackArtist").textContent = t.artist;
+  $("trackPlaylist").textContent = currentPlaylist + " • demo tone " + t.freq + " Hz";
+  $("timeNow").textContent = fmt(elapsed);
+  $("timeTotal").textContent = fmt(t.seconds);
+  $("progressBar").style.width = Math.min(100, (elapsed / t.seconds) * 100) + "%";
+  $("playBtn").textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+  updateLikeButton();
+}
+
+function updateLikeButton() {
+  const key = currentPlaylist + "|" + currentIndex;
+  $("likeBtn").textContent = liked.has(key) ? "♥ Liked" : "♡ Like";
+}
+
+function playTrack(playlist, index) {
+  currentPlaylist = playlist;
+  currentIndex = index;
+  elapsed = 0;
+  isPlaying = true;
+  const t = PLAYLISTS[playlist][index];
+  startTone(t.freq);
+  if (timer) clearInterval(timer);
+  timer = setInterval(() => {
+    elapsed += 1;
+    if (elapsed >= t.seconds) { nextTrack(); return; }
+    updateDisplay();
+  }, 1000);
+  renderTabs();
+  renderList($("search").value);
+  renderRecs();
+  updateDisplay();
+}
+
+function pauseTrack() {
+  isPlaying = false;
+  stopTone();
+  if (timer) { clearInterval(timer); timer = null; }
+  updateDisplay();
+}
+
+function nextTrack() {
+  const tracks = PLAYLISTS[currentPlaylist];
+  if (repeatMode === "one") { playTrack(currentPlaylist, currentIndex); return; }
+  if (shuffleOn) { playTrack(currentPlaylist, pickNextIndex()); return; }
+  if (currentIndex + 1 >= tracks.length) {
+    if (repeatMode === "all") { playTrack(currentPlaylist, 0); return; }
+    pauseTrack(); return; // End of playlist, repeat off: stop.
+  }
+  playTrack(currentPlaylist, currentIndex + 1);
+}
+
+function prevTrack() {
+  const tracks = PLAYLISTS[currentPlaylist];
+  playTrack(currentPlaylist, (currentIndex - 1 + tracks.length) % tracks.length);
+}
+
+$("playBtn").addEventListener("click", () => {
+  if (currentIndex < 0) { playTrack(currentPlaylist, 0); return; }
+  if (isPlaying) pauseTrack();
+  else { isPlaying = true; const t = PLAYLISTS[currentPlaylist][currentIndex]; startTone(t.freq);
+    timer = setInterval(() => { elapsed += 1; if (elapsed >= t.seconds) { nextTrack(); return; } updateDisplay(); }, 1000);
+    updateDisplay(); }
+});
+$("nextBtn").addEventListener("click", () => { if (currentIndex < 0) playTrack(currentPlaylist, 0); else nextTrack(); });
+$("prevBtn").addEventListener("click", () => { if (currentIndex < 0) playTrack(currentPlaylist, 0); else prevTrack(); });
+$("likeBtn").addEventListener("click", () => {
+  if (currentIndex < 0) return;
+  const key = currentPlaylist + "|" + currentIndex;
+  if (liked.has(key)) liked.delete(key); else liked.add(key);
+  renderList($("search").value);
+  renderRecs();
+  updateLikeButton();
+});
+$("shuffleBtn").addEventListener("click", () => { shuffleOn = !shuffleOn; updateShuffleRepeatButtons(); });
+$("repeatBtn").addEventListener("click", () => {
+  repeatMode = repeatMode === "off" ? "all" : repeatMode === "all" ? "one" : "off";
+  updateShuffleRepeatButtons();
+});
+$("volume").addEventListener("input", () => {
+  if (gainNode) gainNode.gain.value = ($("volume").value / 100) * 0.15;
+});
+$("searchBtn").addEventListener("click", () => renderList($("search").value));
+$("search").addEventListener("input", () => renderList($("search").value));
+$("clearSearchBtn").addEventListener("click", () => { $("search").value = ""; renderList(); });
+
+renderTabs();
+renderList();
+renderRecs();
+updateShuffleRepeatButtons();
+</script>
+</body>
+</html>
