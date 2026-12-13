@@ -1,118 +1,70 @@
-# Garland Music — Music Player Starter, Better Than Spotify for Real People
+# Xgo Music v2 — Your Spotify Library
 
-**Price: US$49 one-off**
+**Version: 1.0.0** • **Price: US$19 one-off** • **By Joel Garland — Xgo AI**
 
-A simple, single-file music player template. No account, no subscription, no
-streaming catalogue — the buyer owns the file and runs it in their own browser.
+## What it is
 
-## The look — Spotify-style, Aussie theme
+A Spotify-style music player that plays **your real Spotify library** — not made-up tracks, not demo tones.
 
-- Dark theme like Spotify (dark background `#121212`, light text, rounded
-  player cards and pill buttons), but with Aussie colours instead of
-  Spotify's green: Aussie green `#00843D` and gold `#FFCD00`.
-- Header: "Garland Music — Aussie Made", with an AUSSIE tag and a
-  green-and-gold "GREEN & GOLD • SOUTHERN CROSS • MADE IN AUSTRALIA" strip.
-- Gold progress bar, gold active playlist tab, gold liked hearts, and a
-  green border on the recommendations box. No Spotify logos, names or
-  trademarks are used in the player itself.
-- Still a single file, works offline, no external requests.
+Open `player.html` in a browser, connect your own Spotify account, and it shows and plays your real:
 
-## What it does
+- **Tracks** — Liked Songs and any track you search for
+- **Albums** — your saved albums
+- **Artists** — artists you follow
+- **Playlists** — your playlists, including Late Night House
+- **Podcasts** — shows you follow
+- **Episodes** — your saved episodes
+- **Audiobooks** — search Spotify's audiobook catalogue (there is no saved-audiobooks list in the Spotify Web API, so audiobooks are found by search)
+- **Shows** — podcast shows
 
-- Plays demo tones using the Web Audio API — no audio files needed to try it
-- 10 demo playlists, 50 made-up tracks in total (5 per playlist)
-- Play / pause / next / previous
-- Shuffle (random order within the current playlist) and Repeat
-  (off → all → one)
-- Recommendations: "Because you liked X, try Y" — a simple demo match
-  on the genre of tracks you like, up to 3 suggestions
-- Volume control
-- Search across all 50 tracks (title, artist and playlist)
-- Like button (♥) per track, and a Like button for the track now playing
-- Progress bar and elapsed / total time
-- Playlist tabs to switch between playlists
-- Works offline in a browser — open `player.html` and it works
+With real cover art, real titles, real creators, and real playback on your active Spotify device.
 
-## What it does NOT do
+## Spotify-style layout
 
-- It is **not Spotify**, and it is **not a copy of Spotify**.
-- It does **not** include any Spotify music, any copyrighted music, or any
-  audio files at all. Every track name is made up, and the sound is a
-  generated tone (one frequency per track).
-- It does **not** have Spotify's catalogue, streaming, or artist pages.
-  It has a simple demo recommendations box (genre match on the 50 demo
-  tracks), not a streaming recommendation engine. It is a player
-  *template*, not a streaming service.
-- It does **not** stream from the internet, need an account, or need a key.
+Dark background, left sidebar (Home, Search, Your Library), main content with playlists / albums / artists / podcasts, and a bottom player bar with play / pause, next / previous, progress / seek, volume, shuffle, repeat, queue, like, and device picker. Xgo Music name with Aussie green / gold accents. It is not Spotify, and uses no Spotify logo or trademark.
 
-## Setup — 5 steps
+## How to use — 5 minutes
 
-1. Unzip the pack.
-2. Open `player.html` in any modern browser (Chrome, Edge, Firefox, Safari).
-3. Click a track to play it. The tone plays; the progress bar moves.
-4. Try Search, Like, Volume, Next / Previous, Shuffle, Repeat, the
-   playlist tabs, and the recommendations box (like a track first).
-5. To use your own music, see "Connecting your own music" below.
+1. **Spotify app (free):** go to developer.spotify.com/dashboard, create an app, copy its Client ID, and add this page's URL as a Redirect URI.
+2. **Open `player.html`** in a browser.
+3. **Connect / Settings → paste your Client ID → Connect with Spotify** and sign in. Or paste a short-lived access token from the Spotify Web API Console for testing.
+4. **Open Spotify on your phone first** (for Joel: Galaxy A17 5G, SM-A176B) so there is an active device, then pick it in the device picker.
+5. Browse Home, Search (all types), or Your Library (filter by Playlists / Tracks / Albums / Artists / Podcasts / Episodes / Audiobooks / Shows), and press Play.
 
-## How to use
+Until you connect, the player shows a clearly labelled snapshot of Joel's real Spotify library from 10 Dec 2026 (account Moelzy101) — Late Night House, DJ, Melodic Techno 2026 TOP 30, Headroom Selects, ADHD Dopamine House Music, Moelzy101, Liked Songs, Your Episodes, 3 saved albums, 6 top artists, The Human Experience Podcast. Live data replaces the snapshot on connect.
 
-- **Play:** click any track, or press Play.
-- **Pause:** press Pause. Press Play again to resume that track from the
-  start of its tone (demo behaviour).
-- **Next / Previous:** moves within the current playlist. With Shuffle
-  on, Next picks a different track at random. With Repeat on "one", the
-  same track replays; on "all", it wraps to the start; with Repeat off,
-  it stops at the end of the playlist.
-- **Shuffle / Repeat:** the Shuffle button toggles random order;
-  the Repeat button cycles off → all → one.
-- **Recommendations:** like a track (♥) and the "Recommended for you"
-  box suggests up to 3 tracks in the same genre. Click a suggestion
-  to play it. Before you like anything, it shows more from the current
-  playlist.
-- **Search:** type in the search box — it searches all 50 tracks by
-  title, artist and playlist. Clear to go back to the playlist view.
-- **Like:** click ♡ on a track, or the Like button under the player.
-  Liked tracks show ♥.
-- **Volume:** drag the volume slider. It controls the demo tone volume.
+## What is real
 
-## Connecting your own music
+- Real Spotify catalogue, real cover art, real search results — via the Spotify Web API (`https://api.spotify.com/v1`).
+- Real playback — play, pause, next, previous, seek, volume, shuffle, repeat, queue, like — sent to Spotify, played on your active Spotify device.
+- Real library — playlists, tracks, albums, artists, podcasts, episodes, shows, fetched live from your account.
 
-This is a starter template. A developer can adapt it in one of these ways:
+## Honest limits
 
-1. **Your own audio files (simplest):** replace the demo tone code with a
-   real `<audio>` element, and replace the `PLAYLISTS` entries with your
-   own licensed audio files (for example MP3 files you own or have
-   licensed). Keep the same track structure: title, artist, seconds.
-2. **A licensed music API:** connect the player to a music provider you
-   have a licence / account with, and load real track lists from that
-   API. You must follow that provider's terms, and you must not present
-   other people's music as your own.
-3. **Your own recordings:** if you are a musician, this is a clean way to
-   present your own tracks — replace the demo names with your tracks.
+- This player is a **front end for Spotify**. It does not include any music, podcast, episode or audiobook files, it does not download audio, and it does not copy any copyrighted audio.
+- You need your own Spotify account. Full playback needs **Spotify Premium** and an **active Spotify device** — open Spotify on your phone or computer first. Without an active device, Spotify will not start playback.
+- It needs your own Spotify app Client ID (free). Your token is stored only in your browser's local storage; no token or key is included in this product.
+- Audiobooks: the Spotify Web API has no "saved audiobooks" list endpoint, so saved audiobooks cannot be listed — search for them instead.
+- Xgo Music is not Spotify, is not affiliated with or endorsed by Spotify, and does not replace Spotify. It does not beat Spotify on catalogue, scale or streaming quality — it plays Spotify's catalogue, through Spotify.
+- No sales, income or results are guaranteed.
 
-Do **not** add music you do not own or have a licence for, and do not
-present this player as Spotify or as having Spotify's catalogue.
+## Settings, help, privacy & offline mode
 
-## Why Garland beats the big platforms — honestly
+- **Settings:** Connect / Settings in the app, or `config.example.json`. Change the Client ID and defaults there — no code editing needed for everyday changes.
+- **Help:** this README, plus the in-app Connect / Settings screen.
+- **Privacy:** see `PRIVACY.md`. Your Spotify token stays in your browser only. Nothing is sent anywhere except to Spotify's own API when you use it.
+- **Offline mode:** the player layout loads offline, but music, search and library need an internet connection to Spotify. There is no offline music in this product.
 
-- **No account, no subscription.** Open the file and it plays. Spotify
-  needs an account and a subscription for full features.
-- **Yours to keep.** One file, yours to edit and run. No platform change
-  takes a feature away overnight.
-- **Simple and readable.** One HTML file, plain JavaScript, no build step,
-  no framework to learn.
-- **Cheap.** US$49 one-off, not a monthly fee.
+## Files
 
-We do **not** claim to beat Spotify on catalogue size, recommendations,
-or streaming quality — Spotify has millions of tracks and we have 50 demo
-tones, with a simple genre-match recommendations box, not a streaming
-recommendation engine. Garland wins on being small, simple, ownable, and cheap for real
-people who want their own player.
+- `player.html` — the whole player, single file
+- `README.md` — this file
+- `config.example.json` — Spotify Client ID / redirect placeholders, empty, no real keys
+- `PRIVACY.md` — privacy notes
+- `GEMINI.md` — Gemini API notes (optional, for a future assistant feature)
 
-## Limits
+## Future-proofing
 
-- Demo / educational only. Test it with the demo tones first.
-- No guarantee of sales, income, or results.
-- The buyer must supply their own music files or licensed API access.
-  No API key is included.
-- No support beyond this README.
+- HTML with no external requests except the Spotify Web API (`api.spotify.com`, `accounts.spotify.com`) and Spotify cover-art images returned by that API.
+- Version in this README and in `player.html`.
+- No deprecated APIs. Spotify API changes are Spotify's — check the Spotify Web API docs if a call changes.
