@@ -1,4 +1,4 @@
-# Garland Music — Music Player Starter, Better Than Spotify for Real People
+# Xgo Music — Music Player Starter, Better Than Spotify for Real People
 
 **Price: US$49 one-off**
 
@@ -10,7 +10,7 @@ streaming catalogue — the buyer owns the file and runs it in their own browser
 - Dark theme like Spotify (dark background `#121212`, light text, rounded
   player cards and pill buttons), but with Aussie colours instead of
   Spotify's green: Aussie green `#00843D` and gold `#FFCD00`.
-- Header: "Garland Music — Aussie Made", with an AUSSIE tag and a
+- Header: "Xgo Music — Aussie Made", with an AUSSIE tag and a
   green-and-gold "GREEN & GOLD • SOUTHERN CROSS • MADE IN AUSTRALIA" strip.
 - Gold progress bar, gold active playlist tab, gold liked hearts, and a
   green border on the recommendations box. No Spotify logos, names or
@@ -93,7 +93,7 @@ This is a starter template. A developer can adapt it in one of these ways:
 Do **not** add music you do not own or have a licence for, and do not
 present this player as Spotify or as having Spotify's catalogue.
 
-## Why Garland beats the big platforms — honestly
+## Why Xgo beats the big platforms — honestly
 
 - **No account, no subscription.** Open the file and it plays. Spotify
   needs an account and a subscription for full features.
@@ -106,7 +106,7 @@ present this player as Spotify or as having Spotify's catalogue.
 We do **not** claim to beat Spotify on catalogue size, recommendations,
 or streaming quality — Spotify has millions of tracks and we have 50 demo
 tones, with a simple genre-match recommendations box, not a streaming
-recommendation engine. Garland wins on being small, simple, ownable, and cheap for real
+recommendation engine. Xgo wins on being small, simple, ownable, and cheap for real
 people who want their own player.
 
 ## Limits
